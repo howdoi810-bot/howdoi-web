@@ -1,1 +1,12 @@
-{}
+{
+  "install-vox-director": {
+    "author": {
+      "name": "HowDoI",
+      "url": "https://howdoi.id.vn/about"
+    },
+    "reviewer": "HowDoI site owner",
+    "published_at": "2026-12-22",
+    "content_sha256": "15caa393cc1f2cf3476fc019ed180b980ae202dfc1ee6039eca1d407bcfa9d92",
+    "build_with_me": false
+  }
+}
