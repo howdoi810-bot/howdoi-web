@@ -5,7 +5,7 @@ import ServiceCTA from "@/components/site/ServiceCTA";
 import { getPublishedGuides } from "@/lib/guides";
 import { canonical } from "@/lib/site";
 
-export const metadata: Metadata = { title: { absolute: "HowDoI - Practical GitHub Setup Guides" }, description: "Find clear installation steps for useful GitHub tools, with copyable commands, requirements and honest limitations.", alternates: { canonical: canonical() } };
+export const metadata: Metadata = { title: { absolute: "HowDoI - Practical GitHub Setup Guides" }, description: "Find clear installation steps for useful GitHub tools, with copyable commands, requirements and honest limitations.", alternates: { canonical: canonical("/howdoi") } };
 export default function Home() {
   const guides = getPublishedGuides();
   return <div className="hd-container hd-home">

@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
+const cartAssets = ["./pilots/cart-check/site/**/*"];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  outputFileTracingIncludes: {
+    "/cart-check/**": cartAssets,
+    "/api/cart-check/status": cartAssets
+  },
   async headers() {
     return [{
       source: "/:path*",

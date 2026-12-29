@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 import publicIndex from "../../generated/public-guides.json";
+const indexed = process.env.HOWDOI_PUBLIC_RELEASE === "true" && process.env.VERCEL_ENV !== "preview";
 const hasPublishedGuides = (publicIndex as { publication_status: string }[]).some(g => g.publication_status === "published");
-const routes = ["/", "/guides", "/build-with-me", "/about", "/editorial-policy", "/website-privacy", "/terms", "/contact"];
+const routes = ["/", "/howdoi", "/guides", "/build-with-me", "/about", "/editorial-policy", "/website-privacy", "/terms", "/contact"];
 for (const route of routes) {
   test(`${route}: readable, English, one H1, no horizontal overflow`, async ({ page }) => {
     const response = await page.goto(route);
@@ -9,9 +10,60 @@ for (const route of routes) {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("h1")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
-    await expect(page.locator('nav[aria-label="Main navigation"]')).toBeVisible();
+    const navigation = page.getByRole("navigation", { name: "Main navigation" });
+    if (route === "/" && !await navigation.isVisible()) {
+      await page.getByRole("button", { name: "Menu", exact: true }).click();
+    }
+    await expect(navigation).toBeVisible();
+    if (route === "/") {
+      const robots = indexed ? "index,follow" : "noindex,nofollow,noarchive";
+      expect(response?.headers()["x-robots-tag"]).toBe(robots);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", robots);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://howdoi.id.vn/");
+      await expect(navigation.getByText("Sample report", { exact: true })).toBeVisible();
+    }
   });
 }
+test("Cart Check serves approved files in both release modes", async ({ request }) => {
+  const assets = [
+    ["styles.css", "text/css"],
+    ["pilot.js", "text/javascript"], ["sample-report.pdf", "application/pdf"],
+    ["fonts/dm-sans.woff2", "font/woff2"], ["media/paprika.webp", "image/webp"]
+  ];
+  for (const [file, type] of assets) {
+    const response = await request.get(`/cart-check/${file}`);
+    expect(response.status(), file).toBe(200);
+    expect(response.headers()["content-type"]).toContain(type);
+    expect(response.headers()["cache-control"]).toContain("no-store");
+    expect(response.headers()["x-robots-tag"]).toContain("noindex");
+    if (file === "sample-report.pdf") expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  }
+  const redirect = await request.get("/cart-check/index.html", { maxRedirects: 0 });
+  expect(redirect.status()).toBe(308);
+  expect(redirect.headers()["location"]).toBe("/");
+  for (const file of ["package.json", "fonts/dm-sans-LICENSE.txt", "media/missing.webp"]) {
+    expect((await request.get(`/cart-check/${file}`)).status()).toBe(404);
+  }
+});
+test("the Cart Check backend is ready and does not take orders", async ({ request }) => {
+  const result = await request.get("/api/cart-check/status");
+  expect(result.status()).toBe(200);
+  expect(result.headers()["cache-control"]).toContain("no-store");
+  expect(await result.json()).toEqual({ service: "Cart Check", status: "ready", ordersOpen: false });
+  expect((await request.post("/api/cart-check/status")).status()).toBe(405);
+});
+test("the homepage opens the sample report without leaving the site", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "View sample report", exact: true }).first().click();
+  const dialog = page.getByRole("dialog", { name: "Sample report" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("link", { name: "Download PDF" })).toHaveAttribute("href", "/cart-check/sample-report.pdf");
+  const report = dialog.getByRole("img");
+  await expect(report).toHaveAttribute("src", /\/cart-check\/media\//);
+  await expect.poll(() => report.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
 test("library, shareable search and clearing filters", async ({ page }) => {
   await page.goto("/guides");
   if (!hasPublishedGuides) await expect(page.getByRole("heading", { name: "Good guides take a little groundwork." })).toBeVisible();
@@ -49,6 +101,8 @@ test("new pages do not request ads or trackers", async ({ page }) => {
 test("core reading works with JavaScript disabled", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage(); await page.goto("http://127.0.0.1:3000/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Catch cart issues before your customers do\./);
+  await page.goto("http://127.0.0.1:3000/howdoi");
   await expect(page.getByRole("heading", { name: /From GitHub to your/ })).toBeVisible();
   await page.getByRole("link", { name: "Browse guides", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Start with a useful tool." })).toBeVisible();

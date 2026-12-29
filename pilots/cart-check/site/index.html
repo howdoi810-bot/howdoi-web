@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fbfbf6">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>Cart Check — Mobile cart reviews for Shopify stores</title>
+  <meta name="description" content="A manual check of one Shopify product at three mobile widths. Get screenshots, steps to reproduce any issues and a private PDF for your developer.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23112f28'/%3E%3Cpath d='M9 20l7 7L31 12' stroke='%23dcfa8f' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="pilot.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 44 46">
+    <path d="M13 16v-5a9 9 0 0 1 18 0v5" fill="none" stroke="currentColor" stroke-width="3.6"/>
+    <path d="M4.5 15q.3-3.5 4-3.5H35q4 0 4.3 3.8l2.3 23q.4 5.2-5 5.2H7q-5 0-4.7-5Z" fill="currentColor"/>
+    <path d="m12 27 6.6 6.5L32 20" fill="none" stroke="var(--tick, #dcfa8f)" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/>
+  </symbol>
+  <symbol id="compare-icon" viewBox="0 0 24 24"><path d="M12 2v20M8 5H4v14h4m8-14h4v14h-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H5q-1 0-1 1v18q0 1 1 1h14q1 0 1-1V8l-6-6v6h6M9 12h6m-6 4h5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="bag-icon" viewBox="0 0 24 24"><path d="M4 7h16l1 15H3ZM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" stroke-linejoin="round" fill="currentColor"/></symbol>
+  <symbol id="rewind" viewBox="0 0 24 24"><path d="M4 4v6h6M4.6 10a8 8 0 1 1 1.6 7.6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5m4 6v3H3v-3"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18.5h4"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5v6l4 2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2Q9 5 3.5 5c0 9 1 13.4 8.5 17 7.5-3.6 8.5-8 8.5-17Q15 5 12 2Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 3h9.5l9 9a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.5 0l-9-9Z"/><circle cx="8" cy="8" r="1.3"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M10.5 4a1.7 1.7 0 0 1 3 0l8 14a1.7 1.7 0 0 1-1.5 2.5H4A1.7 1.7 0 0 1 2.5 18Z"/><path d="M12 9v4m0 3.5v.1"/></symbol>
+</svg>
+<a class="skip" href="#main-content">Skip to content</a>
+<header class="wrap">
+  <a class="logo" href="#main-content"><svg aria-hidden="true"><use href="#logo"/></svg>Cart Check</a>
+  <nav id="links" aria-label="Main navigation">
+    <a href="#how">How it works</a>
+    <a href="#report">Sample report</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <button class="pill small" data-brief>Check store fit <svg aria-hidden="true" class="icon"><use href="#external"/></svg></button>
+  <button id="menu-button" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true" class="icon"><use href="#menu"/></svg></button>
+</header>
+<main id="main-content" tabindex="-1">
+  <section class="hero wrap" aria-labelledby="headline">
+    <div class="pitch">
+      <div class="eyebrow"><span class="spark"></span>Mobile reviews for Shopify stores</div>
+      <h1 id="headline">Catch cart issues<br> before your<br> <em>customers do.<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 19C71 4 267-3 394 10Q253 6 124 19Q104 20 142 15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
+      <p class="lead">We manually check one Shopify product at three phone widths. Get a private PDF with screenshots and steps your developer can follow.</p>
+      <div class="actions">
+        <noscript><a class="pill" href="sample-report.pdf" download="Cart-Check-sample.pdf">Download sample PDF <svg aria-hidden="true" class="icon"><use href="#download"/></svg></a></noscript>
+        <button class="pill" data-report>View sample report <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+        <button id="tour-start"><span><svg aria-hidden="true" class="icon"><use href="#play"/></svg></span>Play demo</button>
+      </div>
+      <p class="cost"><b>US$119</b> per review <i></i> US pilot · Orders closed</p>
+      <noscript><p class="cost">Enable JavaScript for the demo and store fit check.</p></noscript>
+    </div>
+    <section class="stage" id="demo" aria-label="Interactive example with a fictional store">
+      <div class="arena">
+        <div class="halo"></div>
+        <div class="device">
+          <div id="screen" class="shop">
+            <div class="status-bar" aria-hidden="true">
+              <span>9:41</span><i></i>
+              <svg aria-hidden="true" width="62" height="14" viewBox="0 0 62 14" fill="currentColor">
+                <path d="M1 12V9h3v3zm4.5 0V7h3v5zm4.5 0V4h3v8zm4.5 0V2h3v10zm6-7a12 12 0 0 1 17 0l-2 2a9 9 0 0 0-13 0zm3 3a8 8 0 0 1 11 0l-2 2a5 5 0 0 0-7 0zm3 3a3.5 3.5 0 0 1 5 0L29 14z"/>
+                <rect x="41" y="2" width="18" height="10" rx="2" fill="none" stroke="currentColor"/><rect x="42.5" y="3.5" width="15" height="7" rx="1"/><path d="M60 5h1.5v4H60z"/>
+              </svg>
+            </div>
+            <div id="product">
+              <div class="shop-nav" aria-hidden="true"><svg aria-hidden="true" class="icon"><use href="#menu"/></svg><b>ROAM<span>.</span></b><svg aria-hidden="true" class="icon"><use href="#bag-icon"/></svg></div>
+              <div class="photo">
+                <img class="bottle" src="media/paprika.webp" fetchpriority="high" width="960" height="850" alt="Paprika red Trail Bottle">
+              </div>
+              <div class="info">
+                <div class="row"><b>Trail Bottle</b><strong>$38</strong></div>
+                <p>20 oz &nbsp;·&nbsp; Stainless steel</p>
+                <span>Color &nbsp; <strong id="choice">Paprika</strong></span>
+                <div class="swatches" role="group" aria-label="Bottle color">
+                  <button aria-label="Paprika" aria-pressed="true"><img src="media/paprika.webp" alt="" hidden></button>
+                  <button aria-label="Cobalt" aria-pressed="false"><img src="media/cobalt.webp" alt="" hidden></button>
+                  <button aria-label="Forest" aria-pressed="false"><img src="media/forest.webp" alt="" hidden></button>
+                </div>
+                <button id="add">Add to bag <span>—</span> $38</button>
+              </div>
+            </div>
+            <div id="bag" hidden>
+              <div class="row"><b>Your bag (1)</b><button id="remove" aria-label="Remove item"><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button></div>
+              <div class="row item">
+                <img class="bottle" src="media/paprika.webp" width="94" height="112" alt="">
+                <div><strong>Trail Bottle</strong><p id="selected">Paprika</p>Qty 1</div><strong>$38</strong>
+              </div>
+              <div class="row"><strong>Subtotal</strong><strong>$38</strong></div>
+              <button class="row" id="checkout">Checkout <span>→</span></button>
+              <p id="stop" role="status">The demo ends here. No order can be placed.</p>
+              <button id="back">Back to product</button>
+            </div>
+          </div>
+        </div>
+        <div class="note matched" aria-hidden="true">
+          <span class="mark"><svg aria-hidden="true" class="icon"><use href="#check"/></svg></span>
+          <div><b id="match-title">Variant selected</b><span id="match-text">Paprika · $38</span></div>
+          <svg aria-hidden="true" class="wire" viewBox="0 0 75 40"><path d="M72 1h-8Q53 1 47 10L34 29Q28 37 20 37H7"/><circle cx="7" cy="37" r="6"/></svg>
+        </div>
+        <div class="note finding">
+          <svg class="wire" viewBox="0 0 75 40" aria-hidden="true"><path d="M2 37h9Q20 37 26 28L38 10Q44 2 54 2h14"/><circle cx="68" cy="2" r="6"/></svg>
+          <div class="note-heading"><span class="mark"><svg aria-hidden="true" class="icon"><use href="#alert"/></svg></span><b id="finding-title">Clipped subtotal</b></div>
+          <p id="detail" aria-live="polite">Price cut off at 360 px</p>
+          <button id="inspect"><span>Show issue</span><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="demo-bar">
+        <div class="tabs" role="group" aria-label="Screen width in pixels">
+          <button aria-pressed="true">360</button><button aria-pressed="false">390</button><button aria-pressed="false">430</button>
+        </div>
+        <button id="reset" aria-label="Reset" title="Reset demo"><svg aria-hidden="true" class="icon"><use href="#rewind"/></svg></button>
+      </div>
+    </section>
+  </section>
+
+  <section class="facts" aria-label="Review at a glance">
+    <div class="wrap">
+      <div><svg aria-hidden="true" class="icon"><use href="#phone"/></svg><div><b>3 mobile widths</b><span>360, 390 and 430 px</span></div></div>
+      <div><svg aria-hidden="true" class="icon"><use href="#file"/></svg><div><b>Private PDF report</b><span>Ready for your developer</span></div></div>
+      <div><svg aria-hidden="true" class="icon"><use href="#shield"/></svg><div><b>No admin access</b><span>Public storefront only</span></div></div>
+      <div><svg aria-hidden="true" class="icon"><use href="#clock"/></svg><div><b>2 business days</b><span>After intake and payment</span></div></div>
+    </div>
+  </section>
+
+  <section class="wrap block how" id="how">
+    <div class="eyebrow">How it works</div>
+    <h2>From a product link to <em>a clear answer.</em></h2>
+    <ol>
+      <li><img src="media/product.webp" width="512" height="512" alt="" loading="lazy"><span>01</span><h3>Pick one product</h3><p>Share a public product link, one in-stock option and the expected price. Approve the guest cart test in writing.</p></li>
+      <li><img src="media/review.webp" width="512" height="512" alt="" loading="lazy"><span>02</span><h3>We follow the shopper</h3><p>We select the option, add one unit and check the image, price and cart at three widths in Chromium. We stop before checkout.</p></li>
+      <li><img src="media/report.webp" width="512" height="512" alt="" loading="lazy"><span>03</span><h3>Share the findings</h3><p>Give your developer the screenshots, steps to reproduce any issues and suggested changes. Every width gets a result.</p></li>
+    </ol>
+  </section>
+  <section class="wrap report" id="report">
+    <div>
+      <div class="eyebrow">Sample report</div>
+      <h2>One small screen.<br><em>One hidden price.</em></h2>
+      <p>Our fictional store shows the full $38 subtotal at 390 px. At 360 px, the price gets cut off. Compare the screenshots and see what your developer would receive.</p>
+      <div class="actions">
+        <button class="pill light" data-report>Read the report <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+        <a class="text-link" href="sample-report.pdf" download="Cart-Check-sample.pdf"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> PDF</a>
+      </div>
+    </div>
+    <button class="pages" data-report="pages" aria-label="Preview the two sample pages">
+      <img src="media/page2.webp" alt="" loading="lazy" width="1020" height="1320">
+      <img src="media/page1.webp" alt="" loading="lazy" width="1020" height="1320">
+    </button>
+  </section>
+
+  <section class="wrap block price" id="pricing">
+    <div>
+      <div class="eyebrow">Pricing</div>
+      <h2>One product.<br>One <em>flat fee.</em></h2>
+      <p>Planning a theme update or chasing a mobile cart bug? Get a second pair of eyes before you brief your developer.</p>
+      <p class="quiet">The pilot covers US storefronts in English and USD. Orders are currently closed.</p>
+    </div>
+    <div class="plan">
+      <div class="row"><b>Mobile cart review</b><span><small>US</small>$119</span></div>
+      <ul>
+        <li>One product and one in-stock variant</li>
+        <li>Three widths in touch-emulated Chromium</li>
+        <li>A private PDF with up to three findings</li>
+        <li>Two business days from confirmed intake and payment</li>
+        <li>One round of factual corrections within seven days</li>
+      </ul>
+      <button class="pill" data-brief>Check store fit <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+    </div>
+  </section>
+  <section class="wrap block faq" id="faq">
+    <div><div class="eyebrow">FAQ</div><h2>Questions, <br><em>answered.</em></h2></div>
+    <div>
+      <details><summary>What do you look for?</summary><p>Can shoppers see the product price and choose the intended variant? Does the cart show the right item, quantity, price and currency? Can shoppers see the next step? We document visible problems and flag any checks we couldn’t complete.</p></details>
+      <details><summary>Do you use real phones?</summary><p>We emulate touch in Chromium at 360 × 800, 390 × 844 and 430 × 932 CSS pixels. We work from Vietnam. Physical devices, Safari and local US network tests are outside the scope. Your US storefront must be accessible from our location.</p></details>
+      <details><summary>Do you need store access?</summary><p>We use the public storefront. With your permission, we add and remove one unit in up to three guest sessions. This can trigger analytics events or temporary inventory holds. We never ask for passwords, enter checkout or make a purchase.</p></details>
+      <details><summary>Will you fix the issue?</summary><p>We give your developer the steps, evidence and suggested changes. Code changes, retesting and checkout reviews are separate. We don’t promise a specific increase in sales.</p></details>
+      <details><summary>What if everything works?</summary><p>You receive the evidence for each completed check, including the checks that passed. If a regional or access restriction prevents the review, we’ll clarify the scope or arrange a refund.</p></details>
+      <details><summary>Can I book a review today?</summary><p>Orders are closed during this pilot. Check your store’s fit and save a draft locally. The fit check never sends your answers or takes payment.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#main-content"><svg aria-hidden="true"><use href="#logo"/></svg>Cart Check</a>
+    <p>Independent service. No affiliation with Shopify.</p>
+    <button data-privacy>Privacy</button>
+    <a href="#main-content">Back to top ↑</a>
+  </div>
+</footer>
+<dialog id="privacy" aria-labelledby="privacy-title">
+  <button class="dismiss" aria-label="Close privacy details"><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
+  <h2 id="privacy-title">Your privacy</h2>
+  <p>The example shop is fictional. This page uses local fonts and includes no advertising, analytics or third-party widgets. A web host may log ordinary page and file requests.</p>
+  <p>The store fit check stays in your browser. We check the format of your link without opening it. Closing the form clears your draft. Files you save and text you copy remain on your device. Leave out credentials, customer details and private links.</p>
+  <p>Orders are closed. We don’t receive your brief, visit your store or process payments through this page.</p>
+</dialog>
+<dialog id="tour" aria-label="Cart walkthrough">
+  <div id="projection" aria-hidden="true" inert></div>
+  <div class="tour-guide">
+    <div class="row">
+      <span class="eyebrow">Fictional store · ROAM.</span>
+      <button id="end" aria-label="Close demo"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="scene" role="status" aria-atomic="true">
+      <span id="step-count"></span>
+      <h2 id="step-title"></h2>
+      <p id="step-description"></p>
+    </div>
+    <div class="tour-bar" aria-hidden="true"><span></span></div>
+    <div class="transport">
+      <button id="previous" aria-label="Previous step"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button id="pause">Pause</button>
+      <button id="tour-report" hidden>View report</button>
+      <button id="next" class="pill small">Next</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="viewer" aria-label="Sample report">
+  <div class="viewer-header">
+    <b><svg aria-hidden="true"><use href="#logo"/></svg> Sample report</b>
+    <a href="sample-report.pdf" download="Cart-Check-sample.pdf" class="text-link"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> Download PDF</a>
+    <button class="dismiss" aria-label="Close sample report"><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
+  </div>
+  <div class="reader-tabs" role="group" aria-label="Report sections">
+    <button aria-pressed="true" aria-controls="finding">Finding</button>
+    <button aria-pressed="false" aria-controls="handoff">Developer notes</button>
+    <button aria-pressed="false" aria-controls="pages">PDF pages</button>
+  </div>
+  <div class="report-scroll">
+    <section id="finding" aria-labelledby="issue-heading">
+      <div class="result-copy">
+        <div class="eyebrow">ROAM. · Fictional example</div>
+        <h2 id="issue-heading">The subtotal <em>gets cut off.</em></h2>
+        <p>The right bottle lands in the bag. Can the shopper read the $38 total at each width?</p>
+      </div>
+      <figure class="evidence">
+        <div class="row">
+          <span id="example-label">360 × 800 px</span>
+          <span id="verdict">Clipped</span>
+        </div>
+        <div class="crop">
+          <img loading="lazy" src="media/bag360.webp" alt="On the 360 px screen, the right edge clips the price and checkout arrow." width="360" height="800">
+          <img loading="lazy" src="media/bag390.webp" alt="The $38 subtotal is visible at 390 px." width="390" height="844" hidden>
+          <img loading="lazy" src="media/bag430.webp" alt="The $38 subtotal is visible at 430 px." width="430" height="932" hidden>
+          <img loading="lazy" src="media/fixed360.webp" alt="Adjusted 360 px example. Both prices are visible." width="360" height="800" hidden>
+        </div>
+        <figcaption id="measurement" aria-live="polite"></figcaption>
+      </figure>
+      <div class="comparisons">
+        <div class="comparison-options" role="group" aria-label="Compare original screen widths">
+          <button aria-pressed="true">360 px</button>
+          <button aria-pressed="false">390 px</button>
+          <button aria-pressed="false">430 px</button>
+        </div>
+        <button id="compare" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#compare-icon"/></svg><span>Show adjusted 360 px</span></button>
+        <p class="test-method">Touch emulation in Chromium. The adjusted layout shows a possible fix for this example.</p>
+      </div>
+    </section>
+
+    <section id="handoff" aria-labelledby="handoff-title" hidden>
+      <div id="issue-notes">
+        <div class="eyebrow">ROAM. · Example issue 01 · Medium priority</div>
+        <h2 id="handoff-title">Cart prices are clipped at 360 px</h2>
+        <h3>Reproduce</h3>
+        <ol>
+          <li>Open the Trail Bottle product in Chromium with touch emulation at 360 × 800 px.</li>
+          <li>Choose Paprika, add one bottle and inspect the right edge of the bag.</li>
+          <li>Compare the same cart at 390 × 844 and 430 × 932 px.</li>
+        </ol>
+        <h3>Observed</h3>
+        <p>The 388 px drawer places both prices and the end of the checkout button at 376 px. The last 16 px fall outside the narrowest screen. Both wider sizes show the full $38.</p>
+        <h3>Suggested change</h3>
+        <p>Fit the drawer to the viewport. Include padding in the width and keep a 12 px right inset. In the adjusted example, the button ends at 348 px.</p>
+        <h3>Acceptance check</h3>
+        <p>At all three widths, verify that Paprika, quantity 1, both $38 prices, the remove control and the full checkout button fit without sideways scrolling. Remove the item and confirm the product returns.</p>
+      </div>
+      <div class="copy-row">
+        <button class="pill small" id="copy-notes">Copy issue</button>
+        <span id="copy-result" role="status"></span>
+      </div>
+      <textarea id="fallback-notes" readonly aria-label="Issue text to copy" hidden></textarea>
+    </section>
+    <section id="pages" aria-label="PDF preview" hidden>
+      <div class="viewer-body" role="region" aria-label="Report page" tabindex="0">
+        <img alt="" width="1020" height="1320">
+      </div>
+      <div class="viewer-controls">
+        <button id="prev-page" aria-label="Previous page"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+        <span id="counter" aria-live="polite" aria-atomic="true">1 of 2</span>
+        <button id="next-page" aria-label="Next page"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+        <button id="zoom" aria-pressed="false">Zoom in</button>
+      </div>
+    </section>
+  </div>
+  <div class="reader-footer">
+    <span>US$119 per review</span>
+    <button id="report-fit">Check store fit <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+<dialog id="brief" aria-labelledby="fit-title" aria-describedby="fit-notice">
+  <div class="fit-head">
+    <h2 id="fit-title">Store fit <span>US$119</span></h2>
+    <button id="dismiss" type="button" aria-label="Close fit check"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <p id="fit-notice">Orders are closed. Nothing is sent or charged.</p>
+
+  <div id="fit">
+    <div class="fit-progress">
+      <span id="fit-step">Step 1 of 3</span>
+      <div aria-hidden="true"><span class="filled"></span><span></span><span></span></div>
+    </div>
+    <fieldset id="market">
+      <legend tabindex="-1" aria-describedby="fit-step">Which storefront should we check?</legend>
+      <label><input type="radio" name="market" value="us"><span>US Shopify store<small>In English, with prices in USD</small></span></label>
+      <label><input type="radio" name="market" value="au"><span>Australian Shopify store</span></label>
+      <label><input type="radio" name="market" value="other"><span>Another market or platform</span></label>
+    </fieldset>
+    <fieldset id="permission" hidden>
+      <legend tabindex="-1" aria-describedby="fit-step">Can you give written permission?</legend>
+      <p>We’d add and remove one item in up to three guest sessions and take private screenshots. This may trigger analytics or inventory holds.</p>
+      <label><input type="radio" name="permission" value="yes"><span>Yes, I can authorize these checks</span></label>
+      <label><input type="radio" name="permission" value="no"><span>No, or I’m unsure</span></label>
+    </fieldset>
+    <fieldset id="scope" hidden>
+      <legend tabindex="-1" aria-describedby="fit-step">What do you want to check?</legend>
+      <label><input type="radio" name="scope" value="one"><span>One product through to the cart<small>One public, in-stock variant for a one-time purchase</small></span></label>
+      <label><input type="radio" name="scope" value="special"><span>A subscription, restricted item, custom bundle or login</span></label>
+      <label><input type="radio" name="scope" value="more"><span>Checkout, payment, code changes or real devices</span></label>
+    </fieldset>
+    <div class="fit-actions">
+      <button type="button" class="fit-link" id="fit-prev" hidden>Back</button>
+      <button type="button" class="pill" id="fit-next" disabled><span>Next</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+
+  <section id="outcome" hidden>
+    <h3 id="answer" tabindex="-1" aria-describedby="reason"></h3>
+    <p id="reason"></p>
+    <form id="request" autocomplete="off" novalidate hidden>
+      <p id="fit-privacy">Omit personal details and passwords. Closing clears this draft.</p>
+      <div class="brief-field">
+        <label for="brief-url">Public product URL</label>
+        <input id="brief-url" type="url" required inputmode="url" placeholder="https://shop.com/products/cap"
+          autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="url-error">
+        <p id="url-error" class="brief-error"></p>
+      </div>
+      <div class="brief-pair">
+        <div class="brief-field">
+          <label for="brief-variant">Exact variant</label>
+          <input id="brief-variant" required placeholder="Paprika, 20 oz" maxlength="100"
+            autocomplete="off" spellcheck="false" aria-describedby="variant-error">
+          <p id="variant-error" class="brief-error"></p>
+        </div>
+        <div class="brief-field">
+          <label for="brief-price">Price in USD</label>
+          <input id="brief-price" required inputmode="decimal" placeholder="38.00"
+            autocomplete="off" spellcheck="false" aria-describedby="price-error">
+          <p id="price-error" class="brief-error"></p>
+        </div>
+      </div>
+      <div class="brief-field">
+        <label for="brief-concern">Shopper concern <span>Optional</span></label>
+        <textarea id="brief-concern" rows="2" maxlength="180" placeholder="Does the price get cut off on small screens?"
+          autocomplete="off" spellcheck="false" aria-describedby="concern-error"></textarea>
+        <p id="concern-error" class="brief-error"></p>
+      </div>
+      <button type="submit" id="brief-review" class="pill">Review brief <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </form>
+    <button type="button" class="fit-link" id="edit">Edit answers</button>
+  </section>
+
+  <section id="brief-preview" hidden>
+    <h3 tabindex="-1" aria-describedby="brief-help">Review your brief</h3>
+    <p id="brief-help">Copy or download this draft for later. It doesn’t book a review or authorize testing.</p>
+    <dl>
+      <div><dt>Public product URL</dt><dd id="review-url"></dd></div>
+      <div><dt>Exact variant</dt><dd id="review-variant"></dd></div>
+      <div><dt>Expected price</dt><dd id="review-price"></dd></div>
+      <div><dt>Shopper concern</dt><dd id="review-concern"></dd></div>
+      <div><dt>Review scope</dt><dd id="review-scope">One US Shopify product through to the cart at 360, 390 and 430 px in touch-emulated Chromium from Vietnam.</dd></div>
+    </dl>
+    <div class="fit-actions">
+      <button type="button" class="pill" id="copy">Copy brief</button>
+      <button type="button" class="fit-link" id="save"><svg class="icon" aria-hidden="true"><use href="#download"/></svg> Save .txt</button>
+    </div>
+    <p id="status" role="status"></p>
+    <textarea id="draft" rows="4" aria-label="Brief for manual copying" readonly hidden></textarea>
+    <button type="button" class="fit-link" id="brief-edit">Edit details</button>
+  </section>
+
+  <section id="fit-discard" hidden>
+    <h3 tabindex="-1" aria-describedby="fit-warning">Discard your edits?</h3>
+    <p id="fit-warning">Closing will clear your brief. You can go back to finish or save it first.</p>
+    <div class="fit-actions">
+      <button type="button" class="pill" id="fit-keep">Go back</button>
+      <button type="button" class="fit-link" id="fit-clear">Discard</button>
+    </div>
+  </section>
+</dialog>
+
+</body>
+</html>

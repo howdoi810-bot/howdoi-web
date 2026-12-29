@@ -1,6 +1,8 @@
-# HowDoI - guide-library rebuild preview
+# Cart Check and HowDoI
 
-This branch implements phase 1 of the owner's 2026-11-14 rebuild brief. It keeps the existing Next.js App Router, React, TypeScript and Tailwind stack. It is not an authorization to publish, enable ads, or accept enquiries.
+Cart Check is the homepage at `/` in development, preview and production. The Next.js root handler renders a standalone HTML document at build time. Edit the source in `pilots/cart-check/site/`. The backend serves fonts, product images, styles, JavaScript and the sample PDF under `/cart-check/`. The browser prepares the brief locally. Orders, payments and delivery of enquiries are closed.
+
+The HowDoI guide homepage now lives at `/howdoi`. Guides remain at `/guides`, finance tools at `/legacy` and all existing app support and privacy pages retain their URLs.
 
 ## Run and check
 
@@ -11,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000. Stop and restart the dev server after changing Markdown; the content index is generated at startup, not watched.
+Open http://localhost:3000. Restart the dev server after changing Markdown so the content index is rebuilt.
 
 ```bash
 npm run content:build
@@ -23,9 +25,27 @@ npm run test:e2e
 npm audit --audit-level=high
 ```
 
-The browser suite starts a local production server. Its report goes to `playwright-report/` and screenshots to `test-results/`. No command here deploys the site. The inherited `npm run lint` script needs a separately configured ESLint setup; do not count it as a passed lint check.
+Stop the dev server before building. The browser suite starts a local production server on port 3000. Its report goes to `playwright-report/` and screenshots to `test-results/`. No command here deploys the site. The inherited `npm run lint` script needs a separately configured ESLint setup.
 
-## What is implemented
+To test the release indexing setting, use the following commands. Both modes serve Cart Check at the root.
+
+```bash
+HOWDOI_PUBLIC_RELEASE=true npm run build
+HOWDOI_PUBLIC_RELEASE=true npm run test:e2e
+```
+
+Run `npx playwright test --config pilots/cart-check/playwright.config.mjs` for the standalone cart, PDF and brief tests. These use Python 3 and Chromium. See [the Cart Check notes](pilots/cart-check/README.md).
+
+## Deployment checks
+
+The project deploys as a single Next.js application. A connected hosting provider must build the main branch from the repository root with `npm run build`. No new secrets or database are required.
+
+- Check `/` for the Cart Check title and interactive example.
+- Expect `GET /api/cart-check/status` to return HTTP 200, `status: ready` and `ordersOpen: false`. It checks for required files in its server bundle and returns 503 when one is missing.
+- Open `/cart-check/sample-report.pdf` and check both pages. The asset endpoint serves the site files independently of the status endpoint.
+- Verify `/howdoi`, `/guides`, `/support` and `/privacy` before declaring a rollout complete.
+
+## HowDoI features
 
 - English, light-first publication shell, homepage and navigation.
 - Server-rendered `/guides` search with shareable, bounded query parameters and category/platform filters derived only from real published content.
@@ -35,8 +55,6 @@ The browser suite starts a local production server. Its report goes to `playwrig
 - About, editorial policy, contact-availability page, draft website privacy and terms.
 - Canonical metadata, preview noindex and a published-only sitemap after launch approval.
 - Original homepage preserved at `/legacy`; existing articles, projects, support and application privacy routes preserved.
-
-The initial library is intentionally empty. No real installation article, author, testimonial or runtime test is invented.
 
 ## Important route adaptation
 
@@ -50,7 +68,7 @@ See `docs/PUBLISHING.md`. Article sources live in `content/guides/*.md`. The edi
 
 ## Integration boundaries
 
-The new form is disabled in the UI, and its API always returns HTTP 503 with `success: false`. It does not read, log, store or forward request bodies. This is not a working enquiry delivery service. A provider, approved destination, retention policy, durable rate limiting, idempotency, origin/CSRF handling, server validation and real authorized delivery tests are launch work, not completed features.
+The HowDoI Build With Me form is disabled in the UI, and its API always returns HTTP 503 with `success: false`. It does not read, log, store or forward request bodies. This is not a working enquiry delivery service. A provider, approved destination, retention policy, durable rate limiting, idempotency, origin/CSRF handling, server validation and real authorized delivery tests are launch work, not completed features.
 
 Ads and analytics have no active provider or script. `AdSlot` is an intentionally inert integration boundary, not an AdSense implementation or CMP. Enabling advertising requires a separate reviewed implementation; an environment variable alone cannot enable it.
 
@@ -64,4 +82,4 @@ Legacy `/api/subscribe` and `/api/support` are preserved, not repaired or endors
 
 The maintained CI workflow has read-only repository permission and installs the committed lockfile using `npm ci`. It never commits, deploys or writes to main. It runs unit tests, a Next build, TypeScript checks, Chromium desktop/mobile checks and a dependency audit. The initial lockfile repair history is documented in `docs/CI-NOTES.md`. Verify the actual run results; the presence of tests is not a passing result.
 
-The production baseline before this work is `6de87b6b890ef55a09830e6eed01cceda48ee0ec`. Main is not moved by this implementation. See `docs/HANDOFF.md` for blockers and `docs/MIGRATION.md` for rollback guidance.
+The last main commit before Cart Check is `103c2f9e4c0c8eb991c43e5949020b2fe43f42ca`. To roll back, restore the previous deployment in the hosting provider or revert the Cart Check commit and run the checks again. The earlier HowDoI migration is documented in `docs/MIGRATION.md`.
