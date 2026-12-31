@@ -1,0 +1,108 @@
+/* Shared service guide and private request pages. */
+.support { min-height:100dvh; display:flex; flex-direction:column }
+.support-wrap { width:min(89%,1080px); margin-inline:auto }
+.support main {
+  flex:1; display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  align-items:start; gap:7%; padding-block:clamp(45px,6vw,85px);
+}
+.support h1 { font-size:clamp(46px,6.2vw,76px); line-height:1.035 }
+.support h1 em { display:block; white-space:normal }
+.support h2 { font-size:clamp(30px,3.2vw,45px); line-height:1.12; text-wrap:balance }
+.support h3 { font-size:clamp(21px,2.1vw,25px); margin-top:33px; line-height:1.24 }
+.support main p { margin:13px 0 0; font-size:17px; line-height:1.64; color:var(--muted) }
+.support main a:not(.policy-index a),.inline-action {
+  font-weight:650; text-decoration:underline; text-underline-offset:3px; color:var(--leaf);
+}
+.support main a:hover,.inline-action:hover { color:var(--ink) }
+.support footer .support-wrap {
+  padding-block:30px;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px;
+}
+.support header .text-link { color:var(--leaf) }
+.support .customer-links a { min-height:42px }
+.support .side { position:sticky; top:30px }
+.policy-index { display:grid; margin-top:32px; gap:4px; max-width:250px }
+.policy-index a {
+  min-height:46px; padding:10px 20px; border-radius:32px;
+  color:var(--muted); font-weight:620; font-size:16px;
+}
+.policy-index a[aria-current=page] { background:var(--ink); color:white }
+.policy-index a:hover { background:var(--accent); color:var(--ink) }
+.policy-content > section+section { margin-top:32px }
+.policy-content > section[hidden]+section { margin-top:0 }
+.contact-note { margin:22px 0; border:1px solid var(--line); background:#eef4e5; padding:22px; border-radius:18px }
+.support main .contact-note p { margin-top:0; font-size:15px }
+#contact-link { margin-top:9px; display:inline-block; overflow-wrap:anywhere }
+.support .tracker { align-items:center; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr) }
+.track-intro { max-width:420px }
+.support .track-intro p { font-size:19px; margin-top:22px; line-height:1.55 }
+.support .track-intro .security-tip {
+  display:flex; align-items:flex-start; gap:12px; font-size:15px;
+  border-top:1px solid var(--line); padding-top:21px; margin-top:26px;
+}
+.security-tip .icon { color:var(--leaf); margin-top:2px }
+.tracker-card {
+  border:1px solid var(--line); border-radius:26px; padding:clamp(25px,3.5vw,45px);
+  background:white; box-shadow:0 12px 40px -20px #224d3626;
+}
+.tracker-card h2 { font-size:clamp(29px,3vw,37px) }
+.tracker-card h2:focus { outline:none }
+.support .tracker-card p { font-size:16px; line-height:1.55; margin-top:10px }
+.tracker-card label { display:block; margin:18px 0 6px; font-size:15px; font-weight:680 }
+.tracker-card input {
+  display:block; width:100%; padding:12px; height:50px; border-radius:11px;
+  border:1px solid #9cb0a5; background:var(--paper);
+}
+.tracker-card input:focus { outline:3px solid #167461; outline-offset:2px }
+.tracker-card .pill { min-height:50px; width:100%; margin-top:22px; font-size:16px }
+.tracker-card :disabled { opacity:.55; cursor:progress }
+.tracker-card small { display:block; margin-top:12px; color:var(--muted); font-size:14px }
+.inline-action { padding:12px 0; font-size:15px; margin-top:6px }
+#resend-code { text-transform:uppercase }
+.card-foot { margin-top:20px; border-top:1px solid var(--line); padding-top:16px; font-size:14px; color:var(--muted) }
+#track-error:not(:empty) { font-size:14px; color:#922c0d; margin-top:12px }
+#track-error:empty { margin-top:0 }
+#request-card .row { gap:9px; flex-wrap:wrap; margin-bottom:16px }
+#request-card .eyebrow { margin:0; font-size:11px }
+#code { color:#265b43; background:#edf7e6; padding:4px 10px; border-radius:20px; font-size:14px }
+#request-card dl { margin-top:22px; margin-bottom:0 }
+#request-card dl div {
+  display:flex; gap:8px 16px; align-items:baseline; justify-content:space-between;
+  border-block-start:1px solid var(--line); padding:10px 0; font-size:15px;
+}
+#request-card dt { color:var(--muted) }
+#request-card dd { overflow-wrap:anywhere; margin:0; font-weight:630; text-align:right }
+#request-card #customer-message {
+  margin-top:18px; padding:16px; border-radius:14px; color:var(--ink);
+  white-space:pre-wrap; overflow-wrap:anywhere; background:#eef4e5;
+}
+@media(max-width:800px) {
+  .support main,.support .tracker { grid-template-columns:minmax(0,1fr); gap:36px; align-content:center; max-width:605px }
+  .support .side { position:static }
+  .support h1 em { display:inline }
+  .support h1 { font-size:clamp(35px,7.4vw,55px); line-height:1.1 }
+  .support .eyebrow { font-size:11px; margin-bottom:14px }
+  .support .track-intro { max-width:none }
+  .support .track-intro p { font-size:16px; margin-top:13px }
+  .support .track-intro .security-tip { font-size:14px; margin-top:14px; padding-top:12px }
+  .policy-index { display:flex; flex-wrap:wrap; margin-top:16px; max-width:none; gap:4px }
+  .policy-index a { font-size:15px; padding:10px 14px; min-height:42px }
+}
+@media(max-width:520px) {
+  .support-wrap { width:90% }
+  .support main,.support .tracker { gap:24px; padding-block:33px 40px }
+  .support header .text-link { font-size:14px }
+  .support footer .support-wrap { display:grid; gap:11px; padding-block:23px }
+  .support .customer-links { grid-column:auto; gap:0 16px }
+  .support main p { font-size:16px }
+  .policy-index { display:grid; grid-template-columns:1fr 1fr }
+  .policy-index a { min-height:44px; background:#e9f0e4; color:var(--ink); text-align:center }
+  .tracker-card { padding:23px 18px; border-radius:20px }
+  .support .tracker-card p { font-size:15px }
+  .tracker-card .pill { font-size:15px; padding-inline:12px }
+  .tracker-card h2 { font-size:27px }
+  #request-card dl div { display:grid; gap:1px }
+  #request-card dt { font-size:14px }
+  #request-card dd { text-align:left }
+}
+@media(scripting:none) { #loading { display:none } }

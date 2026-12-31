@@ -10,6 +10,7 @@ export async function GET() {
   const source = await readFile(join(process.cwd(), "pilots/cart-check/site/index.html"), "utf8");
   const robots = isPublicRelease() ? "index,follow" : "noindex,nofollow,noarchive";
   const html = source
+    .replace("connect-src 'none'", "connect-src 'self'")
     .replace(/(\s(?:src|href)=")(?=media\/|styles\.css"|pilot\.js"|sample-report\.pdf")/g, "$1/cart-check/")
     .replace('<meta name="robots" content="noindex,nofollow,noarchive">', [
       `<meta name="robots" content="${robots}">`,

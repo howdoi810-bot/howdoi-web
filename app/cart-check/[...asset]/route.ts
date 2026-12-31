@@ -8,8 +8,9 @@ const headers = {
 };
 
 function contentType(name: string) {
-  if (name === "styles.css") return "text/css; charset=utf-8";
-  if (name === "pilot.js") return "text/javascript; charset=utf-8";
+  if (name === "policies.html") return "text/html; charset=utf-8";
+  if (name === "styles.css" || name === "support.css") return "text/css; charset=utf-8";
+  if (["pilot.js","track.js","policies.js"].includes(name)) return "text/javascript; charset=utf-8";
   if (name === "sample-report.pdf") return "application/pdf";
   if (/^fonts\/[a-zA-Z0-9_-]+\.woff2$/.test(name)) return "font/woff2";
   if (/^media\/[a-zA-Z0-9_-]+\.webp$/.test(name)) return "image/webp";
@@ -17,7 +18,8 @@ function contentType(name: string) {
 
 export async function GET(_request: Request, { params }: { params: Promise<{ asset: string[] }> }) {
   const missing = () => new Response(null, { status: 404, headers });
-  const name = (await params).asset.join("/");
+  const file = (await params).asset.join("/");
+  const name = ["privacy","terms","refund","contact"].includes(file) ? "policies.html" : file;
   if (name === "index.html") return new Response(null, { status: 308, headers: { Location: "/" } });
   const type = contentType(name);
   if (!type) return missing();

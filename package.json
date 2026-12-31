@@ -13,16 +13,20 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@js-temporal/polyfill": "0.5.1",
+    "@supabase/supabase-js": "2.121.0",
     "clsx": "^2.1.1",
     "lucide-react": "^1.16.0",
     "next": "^15.2.0",
+    "postgres": "3.4.12",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-markdown": "^10.1.0",
     "recharts": "^2.15.1",
     "remark-gfm": "^4.0.1",
     "tailwind-merge": "^3.0.1",
-    "yaml": "^2.8.1"
+    "yaml": "^2.8.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",

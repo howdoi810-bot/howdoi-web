@@ -319,7 +319,7 @@ viewer.addEventListener("keydown", event => {
 find("[data-privacy]").addEventListener("click", () => find("#privacy").showModal());
 all(".dismiss").forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));
 
-// Local worksheet only. Nothing is submitted or written to browser storage.
+// The worksheet stays local until an eligible customer explicitly submits it.
 (() => {
   const dialog = document.querySelector("#brief");
   const get = selector => dialog.querySelector(selector);
@@ -482,12 +482,143 @@ all(".dismiss").forEach(button => button.addEventListener("click", () => button.
     url.focus();
   });
 
+  // The standalone demo keeps its original CSP and never calls the API.
+  const online = document.querySelector('script[src="/cart-check/pilot.js"]');
+  const contact = get("#connect");
+  const sendForm = get("#send-request");
+  const sendButton = get("#send");
+  const requestError = get("#send-error");
+  const contactName = get("#brief-name");
+  const email = get("#brief-email");
+  const authority = get("#brief-authority");
+  const agree = get("#brief-agree");
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  const nextContact = get("#connect-start");
+  let mode = "closed";
+  let sending = false;
+  let requestId;
+  let previousBody;
+
+  function clearConsent() {
+    authority.checked = agree.checked = false;
+    requestError.textContent = "";
+  }
+
+  function setAvailability(state) {
+    if (state !== "interest" && state !== "orders") return;
+    mode = state;
+    const interest = mode === "interest";
+    const action = interest ? "Register interest" : "Request a review";
+    nextContact.hidden = false;
+    nextContact.textContent = get("#connect-title").textContent = sendButton.textContent = action;
+    find(".plan [data-brief] span").textContent = action;
+    find("header [data-brief] span").textContent = interest ? action : "Request review";
+    find("#availability").textContent = interest ? "US pilot · Interest only" : "US pilot · By request";
+    find("#plan-info").textContent = interest
+      ? "Register your interest to hear when reviews open. This won’t reserve a spot."
+      : "We’ll check availability and scope before sending a PayPal invoice.";
+    find("#booking-info").textContent = interest
+      ? "Orders are closed. You can register your interest at US$119 and confirm your email. We’ll contact you about availability. There’s no payment or delivery date at this stage."
+      : "Send a request and verify your email. We confirm scope and availability before sending an invoice. Your two business days start after we confirm your brief and payment.";
+    get("#fit-notice").textContent = interest
+      ? "Register interest only. Orders are closed."
+      : "No charge until you approve and pay an invoice.";
+    get("#fit-privacy").textContent = "Leave out private details. You’ll review this brief before sharing it.";
+    get("#brief-help").textContent = "Check the details below. Continue to add your email, or save a copy on this device.";
+    get("#connect-info").textContent = interest
+      ? "We’ll email you about availability. No booking, store check or payment at this step."
+      : "We’ll email you a private link to confirm your request. We check availability before invoicing.";
+    if (!interest) {
+      get("#authority-text").textContent = "I represent this store and authorize private screenshots and adding and removing one unit in up to three guest sessions after payment. This can trigger analytics events or inventory holds.";
+    }
+  }
+
+  if (online) {
+    find("[data-privacy]").hidden = true;
+    find(".customer-links").hidden = false;
+    fetch("/api/cart-check/config", { cache: "no-store", credentials: "omit" })
+      .then(response => response.ok ? response.json() : null)
+      .then(config => setAvailability(config?.mode))
+      .catch(() => {}); // Keep the local worksheet when intake is unavailable.
+  }
+
+  nextContact.addEventListener("click", () => {
+    clearConsent();
+    get(".summary-variant").textContent = get("#review-variant").textContent + " · " + get("#review-price").textContent;
+    get(".summary-url").textContent = get("#review-url").textContent;
+    get(".summary-zone").textContent = "Your time zone · " + timeZone;
+    show(contact);
+  });
+  get("#connect-edit").addEventListener("click", () => {
+    clearConsent();
+    show(preview);
+  });
+  get("#receipt-done").addEventListener("click", () => dialog.close());
+
+  function lockSend(locked) {
+    sending = locked;
+    sendForm.setAttribute("aria-busy", String(locked));
+    for (const input of sendForm.elements) input.disabled = locked;
+    get("#dismiss").disabled = locked;
+    sendButton.textContent = locked ? "Sending…" : nextContact.textContent;
+  }
+
+  sendForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (sending || mode === "closed" || panel !== contact || !authority.checked || !agree.checked) return;
+    if (!contactName.value.trim()) {
+      requestError.textContent = "Enter your contact name.";
+      contactName.focus();
+      return;
+    }
+    const payload = {
+      mode, email: email.value.trim(), name: contactName.value.trim(),
+      url: get("#review-url").textContent, variant: get("#review-variant").textContent,
+      price: get("#review-price").textContent.slice(3), concern: get("#review-concern").textContent,
+      timeZone, market: "us", permission: authority.checked, scope: "one", consent: agree.checked
+    };
+    requestError.textContent = "";
+    lockSend(true);
+    const connection = new AbortController();
+    const timeout = setTimeout(() => connection.abort(), 20000);
+    try {
+      // The same details use the same ID after a timeout or connection failure.
+      const body = JSON.stringify(payload);
+      if (previousBody !== body) {
+        requestId = crypto.randomUUID();
+        previousBody = body;
+      }
+      const response = await fetch("/api/cart-check/requests", {
+        method: "POST", credentials: "omit", signal: connection.signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, requestId })
+      });
+      const result = await response.json();
+      if (response.status !== 202 || result.ok !== true) {
+        requestError.textContent = result.error || "We couldn’t accept this request. Please check your details and try again.";
+        return;
+      }
+      saved = snapshot();
+      get("#fit-notice").textContent = "Email verification";
+      get("#receipt-info").textContent = "Check " + payload.email + " for your confirmation link and request code. If it doesn’t arrive, check spam or submit the same email, product and variant again after 10 minutes.";
+      show(get("#receipt"));
+    } catch {
+      requestError.textContent = "We couldn’t confirm receipt. Check your inbox before trying again.";
+    } finally {
+      clearTimeout(timeout);
+      lockSend(false);
+    }
+  });
+
   function closeCheck() {
+    if (sending) return;
     if (!discard.hidden) {
       discard.hidden = true;
       panel.hidden = false;
       focusTop(panel === fit ? steps[step].querySelector("legend") : panel.querySelector("h3"));
-    } else if (fields.some(field => field.value.trim()) && snapshot() !== saved) {
+    } else if (panel !== get("#receipt") && (
+      (fields.some(field => field.value.trim()) && snapshot() !== saved) || contactName.value.trim() || email.value.trim()
+    )) {
       panel.hidden = true;
       discard.hidden = false;
       focusTop(discard.querySelector("h3"));
@@ -506,6 +637,11 @@ all(".dismiss").forEach(button => button.addEventListener("click", () => button.
     session++;
     fit.querySelectorAll("input").forEach(input => { input.checked = false; });
     form.reset();
+    sendForm.reset();
+    clearConsent();
+    previousBody = requestId = undefined;
+    get("#receipt-info").textContent = get(".summary-url").textContent = get(".summary-variant").textContent = "";
+    setAvailability(mode);
     fields.forEach(field => showError(field, ""));
     saved = snapshot();
     draft.value = status.textContent = "";

@@ -282,10 +282,10 @@ dialog::backdrop { background:#0a211cc2; backdrop-filter:blur(5px) }
 .viewer-controls button:disabled { opacity:.35 }
 #prev-page { rotate:180deg }
 #zoom { border:1px solid var(--line); padding:8px 14px; border-radius:40px }
-#privacy { width:min(94vw,510px); padding:42px 30px 30px }
-#privacy h2 { font-size:34px }
-#privacy p { color:var(--muted); margin-top:14px }
-#privacy .dismiss { position:absolute; top:10px; right:10px }
+dialog#privacy { width:min(94vw,510px); padding:42px 30px 30px }
+dialog#privacy h2 { font-size:34px }
+dialog#privacy p { color:var(--muted); margin-top:14px }
+dialog#privacy .dismiss { position:absolute; top:10px; right:10px }
 
 @media(max-width:1120px) {
   .wrap { width:92% }
@@ -755,4 +755,44 @@ html:has(#brief[open]), body:has(#brief[open]) { overflow: hidden }
   #brief .brief-pair { grid-template-columns: 1.3fr 1fr; gap: 10px }
   #brief .brief-field input { padding-inline: 9px }
   #brief #brief-review { margin-top: 12px }
+}
+
+/* Online request and contact details */
+.customer-links { display:flex; flex-wrap:wrap; align-items:center; gap:0 22px }
+.customer-links a:first-child { color:var(--accent); font-weight:650 }
+@media (max-width:1050px) {
+  footer .wrap:has(.customer-links:not([hidden])) {
+    display:grid; grid-template-columns:1fr auto; gap:10px 14px;
+  }
+  footer .wrap:has(.customer-links:not([hidden])) p { grid-row:3; grid-column:span 2 }
+  footer .customer-links { grid-row:2; grid-column:span 2; gap:0 18px }
+  footer .customer-links + a { grid-area:1/2 }
+}
+#brief #connect-start,#brief #send { width:100%; margin-top:14px }
+#brief #send-error:not(:empty) { margin-top:12px; color:#922c0d }
+#brief #send-request[aria-busy=true] { cursor:progress }
+#brief .request-summary {
+  padding:13px 15px 0; margin:16px 0; background:#ecf2e7; border-radius:14px;
+  font-size:14px; line-height:1.5; color:var(--fit-muted); overflow-wrap:anywhere;
+}
+#brief .request-summary .row { color:var(--ink); gap:12px; font-size:15px; margin-bottom:4px }
+#brief .request-summary .fit-link { font-size:14px }
+#brief .consent {
+  display:flex; gap:10px; align-items:flex-start; margin:13px 0;
+  font-size:14px; line-height:1.5; cursor:pointer;
+}
+#brief .consent input {
+  appearance:auto; accent-color:var(--leaf); width:19px; height:19px;
+  margin:1px 0 0; flex-shrink:0; cursor:pointer;
+}
+#brief .consent a { color:var(--leaf); text-decoration:underline; text-underline-offset:2px }
+#brief #receipt-info { margin-bottom:12px; overflow-wrap:anywhere }
+.sent-mark {
+  margin-top:20px; background:var(--accent); border-radius:50%;
+  width:56px; height:56px; display:grid; place-items:center;
+}
+.sent-mark .icon { width:30px; height:30px; stroke-width:2.4 }
+@media(max-width:370px) {
+  .customer-links { font-size:13px }
+  #availability { text-align:left; max-width:140px }
 }

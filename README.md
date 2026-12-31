@@ -1,6 +1,8 @@
 # Cart Check and HowDoI
 
-Cart Check is the homepage at `/` in development, preview and production. The Next.js root handler renders a standalone HTML document at build time. Edit the source in `pilots/cart-check/site/`. The backend serves fonts, product images, styles, JavaScript and the sample PDF under `/cart-check/`. The browser prepares the brief locally. Orders, payments and delivery of enquiries are closed.
+Cart Check is the homepage at `/` in development, preview and production. The Next.js root handler renders the HTML at build time from `pilots/cart-check/site/`. The backend serves the assets, sample PDF and customer policies under `/cart-check/`. The browser prepares the brief locally. **New requests are closed by default.**
+
+The optional service supports verified interest registrations, US$119 review requests, a Vietnamese owner dashboard at `/admin` and private PDF delivery through `/track`. The owner handles PayPal invoices, payments and refunds manually. Follow [Cart Check operations](docs/CART-OPERATIONS.md) for setup, checks, staged activation and pausing intake.
 
 The HowDoI guide homepage now lives at `/howdoi`. Guides remain at `/guides`, finance tools at `/legacy` and all existing app support and privacy pages retain their URLs.
 
@@ -36,12 +38,15 @@ HOWDOI_PUBLIC_RELEASE=true npm run test:e2e
 
 Run `npx playwright test --config pilots/cart-check/playwright.config.mjs` for the standalone cart, PDF and brief tests. These use Python 3 and Chromium. See [the Cart Check notes](pilots/cart-check/README.md).
 
+The optional [order workflow test](tests/cart-workflow.test.ts) runs with `npm test` when `CART_TEST_DATABASE_URL` points to a fresh, empty PostgreSQL database on `127.0.0.1` named `cart_test_*`. Use a new disposable database each time. The test applies the application migration, simulates mail and storage, and leaves synthetic records for inspection.
+
 ## Deployment checks
 
-The project deploys as a single Next.js application. A connected hosting provider must build the main branch from the repository root with `npm run build`. No new secrets or database are required.
+The project deploys as a single Next.js application. A connected hosting provider must build the main branch from the repository root with `npm run build`. The public demo works without credentials or a database.
 
 - Check `/` for the Cart Check title and interactive example.
-- Expect `GET /api/cart-check/status` to return HTTP 200, `status: ready` and `ordersOpen: false`. It checks for required files in its server bundle and returns 503 when one is missing.
+- Expect `GET /api/cart-check/status` to return HTTP 200 and `status: ready` for the required files in its server bundle. A missing file returns 503. Before activation, expect `ordersOpen: false` and `GET /api/cart-check/config` to report mode `closed`.
+- Check `/admin`, `/track` and each link in the Cart Check service guide at `/cart-check/terms`.
 - Open `/cart-check/sample-report.pdf` and check both pages. The asset endpoint serves the site files independently of the status endpoint.
 - Verify `/howdoi`, `/guides`, `/support` and `/privacy` before declaring a rollout complete.
 
@@ -58,7 +63,7 @@ The project deploys as a single Next.js application. A connected hosting provide
 
 ## Important route adaptation
 
-The existing `/privacy` page describes policies for the owner's iOS/web applications and may be linked from an app store. It remains unchanged. The rebuilt website's separate privacy notice is at `/website-privacy`; new website footer/form links point there. See `docs/MIGRATION.md`.
+The existing `/privacy` page describes policies for the owner's iOS/web applications and may be linked from an app store. It remains unchanged. The HowDoI website privacy notice is at `/website-privacy`. Cart Check uses `/cart-check/privacy`. See `docs/MIGRATION.md`.
 
 ## Publishing
 
@@ -82,4 +87,4 @@ Legacy `/api/subscribe` and `/api/support` are preserved, not repaired or endors
 
 The maintained CI workflow has read-only repository permission and installs the committed lockfile using `npm ci`. It never commits, deploys or writes to main. It runs unit tests, a Next build, TypeScript checks, Chromium desktop/mobile checks and a dependency audit. The initial lockfile repair history is documented in `docs/CI-NOTES.md`. Verify the actual run results; the presence of tests is not a passing result.
 
-The last main commit before Cart Check is `103c2f9e4c0c8eb991c43e5949020b2fe43f42ca`. To roll back, restore the previous deployment in the hosting provider or revert the Cart Check commit and run the checks again. The earlier HowDoI migration is documented in `docs/MIGRATION.md`.
+The last main commit before Cart Check is `103c2f9e4c0c8eb991c43e5949020b2fe43f42ca`. Before rolling back, [pause intake and protect existing orders](docs/CART-OPERATIONS.md#pause-and-recovery). Restore a compatible deployment and run the checks again. The earlier HowDoI migration is documented in `docs/MIGRATION.md`.

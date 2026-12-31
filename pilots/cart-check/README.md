@@ -14,7 +14,7 @@ Visit `http://127.0.0.1:3210/` locally. Use Play demo or choose Paprika, add it 
 
 The six-step demo restores the visitor's chosen color, cart and width when it closes. **View sample report** opens the evidence for each width, including an adjusted 360 px capture. **Developer notes** offers the reproduction steps and acceptance criteria as copyable text. **PDF pages** shows both pages with zoom and keyboard navigation. With scripts disabled, the homepage still offers the PDF directly.
 
-**Check store fit** asks about the market, permission and scope. For an eligible example, choose US, written permission and one in-stock product. Enter a public product URL, option and USD price, then review, edit, copy or save the draft. Validation checks the text locally. It cannot confirm a store exists, verify permission or establish product availability. No answers are submitted. A download or clipboard copy can outlast the page.
+**Check store fit** asks about the market, permission and scope. For an eligible example, choose US, written permission and one in-stock product. Enter a public product URL, option and USD price, then review, edit, copy or save the draft. Validation checks the text locally. It cannot confirm a store exists, verify permission or establish product availability. The standalone version keeps the draft in the browser. A download or clipboard copy can outlast the page.
 
 To prepare a local HTML file with the script, product renders, fonts, licenses, report previews and PDF embedded, use Node.js from the repository root. Pick a new destination outside the repository.
 
@@ -36,9 +36,11 @@ Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to a local Chromium binary if needed. 
 
 ## Boundaries
 
-Next.js generates the homepage at build time from `site/index.html` and serves approved file types from `site/`. The release flag controls indexing and the sitemap. The homepage is public in either mode. A noindex directive is not an access control. The page has no sign-up, remote analytics, merchant automation, payment, order or messaging endpoint. The fit check prepares an editable draft locally and clears it on close. Downloads and clipboard copies remain with the viewer.
+Next.js generates the homepage at build time from `site/index.html` and serves approved files from `site/`. The release flag controls indexing and the sitemap. The homepage is public in either mode. A noindex directive is not an access control.
 
-Keep research records, payment checks and prospect data outside this repository. Real store checks, outreach and accepting orders remain outside the website deployment. Before enabling sales confirm provider eligibility and payout terms, customer permission, an intake channel, privacy terms, capacity and the cancellation policy.
+Only the Next.js homepage checks `/api/cart-check/config` for availability. It defaults to the local worksheet and clears the draft on close. When enabled, **Register interest** or **Request a review** lets an eligible visitor explicitly submit their brief and contact details. Customers confirm their email and use a private link at `/track`. The owner reviews each submission, verifies written permission and handles PayPal manually. The website never visits a merchant store automatically.
+
+See [Cart Check operations](../../docs/CART-OPERATIONS.md) before enabling either mode. Keep customer data, research records, payment details, credentials and private reports outside this public repository.
 
 The ROAM bottle renders and illustrations in **How it works** are bundled as WebP images. Keep the full cart captures (`bag360`, `bag390`, `bag430`, `fixed360`), report page images and PDF in sync with the storefront when changing the example.
 

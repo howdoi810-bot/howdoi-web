@@ -46,7 +46,7 @@
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <button class="pill small" data-brief>Check store fit <svg aria-hidden="true" class="icon"><use href="#external"/></svg></button>
+  <button class="pill small" data-brief><span>Check store fit</span> <svg aria-hidden="true" class="icon"><use href="#external"/></svg></button>
   <button id="menu-button" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg aria-hidden="true" class="icon"><use href="#menu"/></svg></button>
 </header>
 <main id="main-content" tabindex="-1">
@@ -60,7 +60,7 @@
         <button class="pill" data-report>View sample report <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
         <button id="tour-start"><span><svg aria-hidden="true" class="icon"><use href="#play"/></svg></span>Play demo</button>
       </div>
-      <p class="cost"><b>US$119</b> per review <i></i> US pilot · Orders closed</p>
+      <p class="cost"><b>US$119</b> per review <i></i><span id="availability">US pilot · Orders closed</span></p>
       <noscript><p class="cost">Enable JavaScript for the demo and store fit check.</p></noscript>
     </div>
     <section class="stage" id="demo" aria-label="Interactive example with a fictional store">
@@ -165,7 +165,7 @@
       <div class="eyebrow">Pricing</div>
       <h2>One product.<br>One <em>flat fee.</em></h2>
       <p>Planning a theme update or chasing a mobile cart bug? Get a second pair of eyes before you brief your developer.</p>
-      <p class="quiet">The pilot covers US storefronts in English and USD. Orders are currently closed.</p>
+      <p class="quiet">The pilot covers US storefronts in English and USD. <span id="plan-info">Orders are currently closed.</span></p>
     </div>
     <div class="plan">
       <div class="row"><b>Mobile cart review</b><span><small>US</small>$119</span></div>
@@ -176,7 +176,7 @@
         <li>Two business days from confirmed intake and payment</li>
         <li>One round of factual corrections within seven days</li>
       </ul>
-      <button class="pill" data-brief>Check store fit <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
+      <button class="pill" data-brief><span>Check store fit</span> <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
     </div>
   </section>
   <section class="wrap block faq" id="faq">
@@ -187,7 +187,7 @@
       <details><summary>Do you need store access?</summary><p>We use the public storefront. With your permission, we add and remove one unit in up to three guest sessions. This can trigger analytics events or temporary inventory holds. We never ask for passwords, enter checkout or make a purchase.</p></details>
       <details><summary>Will you fix the issue?</summary><p>We give your developer the steps, evidence and suggested changes. Code changes, retesting and checkout reviews are separate. We don’t promise a specific increase in sales.</p></details>
       <details><summary>What if everything works?</summary><p>You receive the evidence for each completed check, including the checks that passed. If a regional or access restriction prevents the review, we’ll clarify the scope or arrange a refund.</p></details>
-      <details><summary>Can I book a review today?</summary><p>Orders are closed during this pilot. Check your store’s fit and save a draft locally. The fit check never sends your answers or takes payment.</p></details>
+      <details><summary>Can I book a review today?</summary><p id="booking-info">Orders are closed during this pilot. Check your store’s fit and save a draft locally. The fit check never sends your answers or takes payment.</p></details>
     </div>
   </section>
 </main>
@@ -196,6 +196,13 @@
     <a class="logo" href="#main-content"><svg aria-hidden="true"><use href="#logo"/></svg>Cart Check</a>
     <p>Independent service. No affiliation with Shopify.</p>
     <button data-privacy>Privacy</button>
+    <div class="customer-links" hidden>
+      <a href="/track">Track request</a>
+      <a href="/cart-check/privacy">Privacy</a>
+      <a href="/cart-check/terms">Terms</a>
+      <a href="/cart-check/refund">Refunds</a>
+      <a href="/cart-check/contact">Contact</a>
+    </div>
     <a href="#main-content">Back to top ↑</a>
   </div>
 </footer>
@@ -352,7 +359,7 @@
       <p id="fit-privacy">Omit personal details and passwords. Closing clears this draft.</p>
       <div class="brief-field">
         <label for="brief-url">Public product URL</label>
-        <input id="brief-url" type="url" required inputmode="url" placeholder="https://shop.com/products/cap"
+        <input id="brief-url" type="url" maxlength="500" required inputmode="url" placeholder="https://shop.com/products/cap"
           autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="url-error">
         <p id="url-error" class="brief-error"></p>
       </div>
@@ -398,6 +405,48 @@
     <p id="status" role="status"></p>
     <textarea id="draft" rows="4" aria-label="Brief for manual copying" readonly hidden></textarea>
     <button type="button" class="fit-link" id="brief-edit">Edit details</button>
+    <button type="button" class="pill" id="connect-start" hidden>Continue</button>
+  </section>
+
+  <section id="connect" hidden>
+    <h3 tabindex="-1" id="connect-title" aria-describedby="connect-info">Register interest</h3>
+    <p id="connect-info"></p>
+    <form id="send-request" autocomplete="off">
+      <div class="brief-field">
+        <label for="brief-name">Contact name</label>
+        <input id="brief-name" type="text" required maxlength="80" autocomplete="name" placeholder="Your name">
+      </div>
+      <div class="brief-field">
+        <label for="brief-email">Work email</label>
+        <input id="brief-email" type="email" required maxlength="254" autocomplete="email" spellcheck="false" autocapitalize="none" placeholder="you@yourstore.com">
+      </div>
+      <div class="request-summary">
+        <div class="row"><strong>Mobile cart review</strong><strong>US$119</strong></div>
+        <div class="summary-variant"></div>
+        <div class="summary-url"></div>
+        <div class="summary-zone"></div>
+        <button type="button" class="fit-link" id="connect-edit">Back to your brief</button>
+      </div>
+      <label class="consent"><input type="checkbox" id="brief-authority" required>
+        <span id="authority-text">I represent this US Shopify store and can approve a guest cart test.</span>
+      </label>
+      <label class="consent"><input type="checkbox" id="brief-agree" required>
+        <span>I agree to the <a href="/cart-check/terms" target="_blank" rel="noopener">terms</a> and <a href="/cart-check/refund" target="_blank" rel="noopener">refund policy</a>. I’ve read the <a href="/cart-check/privacy" target="_blank" rel="noopener">privacy notice</a> and agree to email about this request.</span>
+      </label>
+      <p class="brief-error" id="send-error" role="alert"></p>
+      <button type="submit" class="pill" id="send">Register interest</button>
+    </form>
+  </section>
+
+  <section id="receipt" hidden>
+    <div class="sent-mark" aria-hidden="true"><svg class="icon"><use href="#check"/></svg></div>
+    <h3 tabindex="-1" aria-describedby="receipt-info">Check your inbox</h3>
+    <p id="receipt-info"></p>
+    <p>There’s no charge or booking at this step. Keep your email link private.</p>
+    <div class="fit-actions">
+      <button type="button" class="pill" id="receipt-done">Done</button>
+      <a href="/track" class="fit-link">Request a new link</a>
+    </div>
   </section>
 
   <section id="fit-discard" hidden>

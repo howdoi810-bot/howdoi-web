@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [{ "path": "/api/cart-check/maintenance", "schedule": "0 4 * * *" }],
   "git": {
     "deploymentEnabled": {
       "rebuild/english-guides-preview": false
