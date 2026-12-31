@@ -248,6 +248,13 @@ all(".comparison-options button").forEach((button, i) => {
 });
 compare.addEventListener("click", () => showCapture(compare.getAttribute("aria-pressed") === "true" ? 0 : 3));
 
+// Pages 1 and 2 reuse the cover spread. Load evidence pages only on demand.
+// The same src attributes work in the static, Next.js and offline versions.
+const reportPages = [
+  [find(".pages img:last-child"), "Page one. Seven checks at three widths. Both prices are clipped at 360 px and visible at 390 and 430 px."],
+  [find(".pages img:first-child"), "Page two. The 388 px drawer extends past the screen. Fit the drawer to its container, including padding, with a 12 px inset."],
+  ...Array.from(find("#evidence-pages").content.querySelectorAll("img"), img => [img, img.alt])
+];
 let pageNumber = 1;
 function setZoom(on) {
   reader.classList.toggle("zoomed", on);
@@ -256,15 +263,15 @@ function setZoom(on) {
   reader.scrollTo(0, 0);
 }
 function showPage(number) {
+  if (number < 1 || number > reportPages.length) return;
   pageNumber = number;
+  const [source, description] = reportPages[number - 1];
   const img = reader.querySelector("img");
-  img.src = find(number === 1 ? ".pages img:last-child" : ".pages img:first-child").src;
-  img.alt = number === 1
-    ? "Page one. The $38 Paprika Trail Bottle price is clipped at 360 px and fully visible at 390 and 430 px."
-    : "Page two. The 388 px drawer extends past the screen. Set the width to 100% including padding and keep the 12 px inset.";
+  img.src = source.getAttribute("src");
+  img.alt = description;
   find("#prev-page").disabled = number === 1;
-  find("#next-page").disabled = number === 2;
-  find("#counter").textContent = number + " of 2";
+  find("#next-page").disabled = number === reportPages.length;
+  find("#counter").textContent = number + " of " + reportPages.length;
   setZoom(false);
 }
 function showSection(name) {
@@ -308,13 +315,15 @@ find("#copy-notes").addEventListener("click", async () => {
     find("#copy-result").textContent = "Select Copy on your device.";
   }
 });
-find("#next-page").addEventListener("click", () => showPage(2));
-find("#prev-page").addEventListener("click", () => showPage(1));
+find("#next-page").addEventListener("click", () => showPage(pageNumber + 1));
+find("#prev-page").addEventListener("click", () => showPage(pageNumber - 1));
 find("#zoom").addEventListener("click", () => setZoom(!reader.classList.contains("zoomed")));
 viewer.addEventListener("keydown", event => {
   if (find("#pages").hidden || reader.classList.contains("zoomed")) return;
-  if (event.key === "ArrowLeft" && pageNumber === 2) showPage(1);
-  if (event.key === "ArrowRight" && pageNumber === 1) showPage(2);
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    showPage(pageNumber + (event.key === "ArrowLeft" ? -1 : 1));
+  }
 });
 find("[data-privacy]").addEventListener("click", () => find("#privacy").showModal());
 all(".dismiss").forEach(button => button.addEventListener("click", () => button.closest("dialog").close()));

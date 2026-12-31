@@ -28,7 +28,8 @@ test("Cart Check serves approved files in both release modes", async ({ request 
   const assets = [
     ["styles.css", "text/css"],
     ["pilot.js", "text/javascript"], ["sample-report.pdf", "application/pdf"],
-    ["fonts/dm-sans.woff2", "font/woff2"], ["media/paprika.webp", "image/webp"]
+    ["fonts/dm-sans.woff2", "font/woff2"], ["media/paprika.webp", "image/webp"],
+    ...[1, 2, 3, 4, 5].map(n => [`media/page${n}.webp`, "image/webp"])
   ];
   for (const [file, type] of assets) {
     const response = await request.get(`/cart-check/${file}`);
@@ -36,12 +37,19 @@ test("Cart Check serves approved files in both release modes", async ({ request 
     expect(response.headers()["content-type"]).toContain(type);
     expect(response.headers()["cache-control"]).toContain("no-store");
     expect(response.headers()["x-robots-tag"]).toContain("noindex");
-    if (file === "sample-report.pdf") expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+    if (file === "sample-report.pdf") {
+      const pdf = (await response.body()).toString("latin1");
+      expect(pdf.startsWith("%PDF-")).toBe(true);
+      expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(5);
+    }
   }
   const redirect = await request.get("/cart-check/index.html", { maxRedirects: 0 });
   expect(redirect.status()).toBe(308);
   expect(redirect.headers()["location"]).toBe("/");
-  for (const file of ["package.json", "fonts/dm-sans-LICENSE.txt", "media/missing.webp"]) {
+  for (const file of [
+    "package.json", "fonts/dm-sans-LICENSE.txt", "media/missing.webp", "media/page6.webp",
+    "review/cost.mjs", "review/README.md", "review/scope.example.json", "review/capture.json"
+  ]) {
     expect((await request.get(`/cart-check/${file}`)).status()).toBe(404);
   }
 });
@@ -61,6 +69,14 @@ test("the homepage opens the sample report without leaving the site", async ({ p
   const report = dialog.getByRole("img");
   await expect(report).toHaveAttribute("src", /\/cart-check\/media\//);
   await expect.poll(() => report.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await dialog.getByRole("button", { name: "PDF pages" }).click();
+  for (let number = 1; number <= 5; number++) {
+    if (number > 1) await dialog.locator("#next-page").click();
+    const image = dialog.locator(".viewer-body img");
+    await expect(image).toHaveJSProperty("src", new URL(`/cart-check/media/page${number}.webp`, page.url()).href);
+    await image.evaluate(img => (img as HTMLImageElement).decode());
+  }
+  await expect(dialog.locator("#next-page")).toBeDisabled();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });

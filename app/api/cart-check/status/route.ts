@@ -7,7 +7,12 @@ import { join } from "node:path";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const required = ["index.html", "styles.css", "pilot.js", "policies.html", "policies.js", "track.html", "track.js", "support.css", "sample-report.pdf", "media/paprika.webp"];
+  const required = [
+    "index.html", "styles.css", "pilot.js", "policies.html", "policies.js", "track.html", "track.js",
+    "support.css", "sample-report.pdf", "media/paprika.webp",
+    "media/bag360.webp", "media/bag390.webp", "media/bag430.webp", "media/fixed360.webp",
+    ...[1, 2, 3, 4, 5].map(page => `media/page${page}.webp`)
+  ];
   const files = await Promise.all(required.map(async file => {
     const info = await stat(join(process.cwd(), "pilots/cart-check/site", file)).catch(() => null);
     return info?.isFile() && info.size > 0;

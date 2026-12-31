@@ -211,7 +211,10 @@ test("page fits narrow screens, navigation works and both links serve a PDF", as
   await expect(links).toHaveCount(2);
   const pdf = await request.get(await links.first().getAttribute("href"));
   expect(pdf.headers()["content-type"]).toBe("application/pdf");
-  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  const content = (await pdf.body()).toString("latin1");
+  expect(content.startsWith("%PDF-")).toBe(true);
+  // Chromium writes each page as a separate object in the sample PDF.
+  expect(content.match(/\/Type\s*\/Page\b/g)).toHaveLength(5);
 });
 
 test("sample viewer navigates, zooms, downloads and returns focus", async ({ page }) => {
@@ -219,14 +222,34 @@ test("sample viewer navigates, zooms, downloads and returns focus", async ({ pag
   await expect(page.locator("#viewer")).toBeVisible();
   await page.getByRole("button", { name: "PDF pages" }).click();
   const image = page.locator(".viewer-body img");
-  await expect(image).toHaveAttribute("src", /page1.webp/);
+  const previous = page.locator("#prev-page");
+  const next = page.locator("#next-page");
+  async function expectPage(number) {
+    await expect(page.locator("#counter")).toHaveText(number + " of 5");
+    await expect(image).toHaveJSProperty("src", new URL("media/page" + number + ".webp", page.url()).href);
+    await expect(image).toHaveAttribute("alt", /\S/);
+    await image.evaluate(img => img.decode());
+    expect(await image.evaluate(img => [img.naturalWidth, img.naturalHeight])).toEqual([1020, 1320]);
+    await expect(previous).toBeEnabled({ enabled: number > 1 });
+    await expect(next).toBeEnabled({ enabled: number < 5 });
+  }
+  await page.keyboard.press("ArrowLeft");
+  await expectPage(1);
   await page.keyboard.press("ArrowRight");
-  await expect(image).toHaveAttribute("src", /page2.webp/);
-  await expect(page.locator("#next-page")).toBeDisabled();
+  await expectPage(2);
+  for (const number of [3, 4, 5]) {
+    await next.click();
+    await expectPage(number);
+  }
+  await page.keyboard.press("ArrowRight");
+  await expectPage(5);
   await page.locator("#zoom").click();
   await expect(page.locator("#zoom")).toHaveText("Zoom out");
-  await page.locator("#prev-page").click();
+  await previous.click();
+  await expectPage(4);
   await expect(page.locator("#zoom")).toHaveText("Zoom in");
+  await page.keyboard.press("ArrowLeft");
+  await expectPage(3);
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download PDF" }).click();
   expect((await download).suggestedFilename()).toBe("Cart-Check-sample.pdf");

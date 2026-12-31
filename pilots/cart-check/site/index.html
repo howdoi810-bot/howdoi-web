@@ -147,14 +147,14 @@
   <section class="wrap report" id="report">
     <div>
       <div class="eyebrow">Sample report</div>
-      <h2>One small screen.<br><em>One hidden price.</em></h2>
-      <p>Our fictional store shows the full $38 subtotal at 390 px. At 360 px, the price gets cut off. Compare the screenshots and see what your developer would receive.</p>
+      <h2>One small screen.<br><em>Two clipped prices.</em></h2>
+      <p>At 360 px, the ROAM demo cuts off both the item price and the subtotal. See all seven checks, screenshots at three widths and a suggested fix in the five-page report.</p>
       <div class="actions">
         <button class="pill light" data-report>Read the report <svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
         <a class="text-link" href="sample-report.pdf" download="Cart-Check-sample.pdf"><svg aria-hidden="true" class="icon"><use href="#download"/></svg> PDF</a>
       </div>
     </div>
-    <button class="pages" data-report="pages" aria-label="Preview the two sample pages">
+    <button class="pages" data-report="pages" aria-label="Preview the five-page sample report">
       <img src="media/page2.webp" alt="" loading="lazy" width="1020" height="1320">
       <img src="media/page1.webp" alt="" loading="lazy" width="1020" height="1320">
     </button>
@@ -284,10 +284,10 @@
         <ol>
           <li>Open the Trail Bottle product in Chromium with touch emulation at 360 × 800 px.</li>
           <li>Choose Paprika, add one bottle and inspect the right edge of the bag.</li>
-          <li>Compare the same cart at 390 × 844 and 430 × 932 px.</li>
+          <li>Remove the item. Repeat in fresh sessions at 390 × 844 and 430 × 932 px. Stop before checkout.</li>
         </ol>
         <h3>Observed</h3>
-        <p>The 388 px drawer places both prices and the end of the checkout button at 376 px. The last 16 px fall outside the narrowest screen. Both wider sizes show the full $38.</p>
+        <p>The 388 px drawer places both prices and the right edges of the Remove and Checkout buttons at 376 px. The last 16 px fall outside the narrowest screen. Both wider sizes show the full $38.</p>
         <h3>Suggested change</h3>
         <p>Fit the drawer to the viewport. Include padding in the width and keep a 12 px right inset. In the adjusted example, the button ends at 348 px.</p>
         <h3>Acceptance check</h3>
@@ -303,9 +303,14 @@
       <div class="viewer-body" role="region" aria-label="Report page" tabindex="0">
         <img alt="" width="1020" height="1320">
       </div>
+      <template id="evidence-pages">
+        <img src="media/page3.webp" alt="Page three. At 360 × 800 px, the $38 amounts and control edges are clipped. Removing the bottle returns to the product.">
+        <img src="media/page4.webp" alt="Page four. At 390 × 844 px, the Paprika bottle, quantity one, both $38 amounts and both controls fit. Removal succeeds.">
+        <img src="media/page5.webp" alt="Page five. At 430 × 932 px, both $38 amounts and both controls fit. The product returns after removal.">
+      </template>
       <div class="viewer-controls">
         <button id="prev-page" aria-label="Previous page"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
-        <span id="counter" aria-live="polite" aria-atomic="true">1 of 2</span>
+        <span id="counter" aria-live="polite" aria-atomic="true">1 of 5</span>
         <button id="next-page" aria-label="Next page"><svg aria-hidden="true" class="icon"><use href="#arrow"/></svg></button>
         <button id="zoom" aria-pressed="false">Zoom in</button>
       </div>

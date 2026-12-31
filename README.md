@@ -47,7 +47,7 @@ The project deploys as a single Next.js application. A connected hosting provide
 - Check `/` for the Cart Check title and interactive example.
 - Expect `GET /api/cart-check/status` to return HTTP 200 and `status: ready` for the required files in its server bundle. A missing file returns 503. Before activation, expect `ordersOpen: false` and `GET /api/cart-check/config` to report mode `closed`.
 - Check `/admin`, `/track` and each link in the Cart Check service guide at `/cart-check/terms`.
-- Open `/cart-check/sample-report.pdf` and check both pages. The asset endpoint serves the site files independently of the status endpoint.
+- Open `/cart-check/sample-report.pdf` and check all five pages against the interactive preview. The asset endpoint serves the site files independently of the status endpoint.
 - Verify `/howdoi`, `/guides`, `/support` and `/privacy` before declaring a rollout complete.
 
 ## HowDoI features
